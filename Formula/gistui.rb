@@ -17,23 +17,23 @@ class Gistui < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/akunzai/gistui/releases/download/v0.25.1/gistui-v0.25.1-x86_64-apple-darwin.tar.gz"
-      sha256 "0bbfb0410d722052782f3e134b2330a2dbde426d312b35eae0b967e3470d87a3"
+      url "https://github.com/akunzai/gistui/releases/download/v0.25.2/gistui-v0.25.2-x86_64-apple-darwin.tar.gz"
+      sha256 "463befccca20b2600b19e9a22b93300cc93b9adc693ba5a1771912305ed92848"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/akunzai/gistui/releases/download/v0.25.1/gistui-v0.25.1-aarch64-apple-darwin.tar.gz"
-      sha256 "aeb9ded06f4c2d72c3be63add1ec9acee576f017fd728b24310efc12f743aeb9"
+      url "https://github.com/akunzai/gistui/releases/download/v0.25.2/gistui-v0.25.2-aarch64-apple-darwin.tar.gz"
+      sha256 "1b6790edfd590c229b23faea80c85c19b794d27ee1f0b23fa47fa882f31c7382"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/akunzai/gistui/releases/download/v0.25.1/gistui-v0.25.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "9f5a8e97b03c16567810eb1c1f43c89dfbfa18b34de5e4293f3cb45f7fa97e81"
+      url "https://github.com/akunzai/gistui/releases/download/v0.25.2/gistui-v0.25.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "7fc54ecdaeaf0cb442219dc56080ad2e0a4af2e59ba80f7dd5a2d89cdbf1a833"
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/akunzai/gistui/releases/download/v0.25.1/gistui-v0.25.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "5f69ab668d50168320447091c94af183834cea5c71bef1a2c5b060abf402e066"
+      url "https://github.com/akunzai/gistui/releases/download/v0.25.2/gistui-v0.25.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "ba2d921d490d8d2cc0f2d1495ec5d968562afd8dee690e25b9fbbb8bfb1bc33f"
     end
   end
 
