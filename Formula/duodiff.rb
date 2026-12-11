@@ -5,23 +5,23 @@ class Duodiff < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/akunzai/duodiff/releases/download/v0.15.1/duodiff-v0.15.1-x86_64-apple-darwin.tar.gz"
-      sha256 "7232695e6dce0cbbe2753c6d8a321573d8ce9235a288a3e303facca18cf376a8"
+      url "https://github.com/akunzai/duodiff/releases/download/v0.16.0/duodiff-v0.16.0-x86_64-apple-darwin.tar.gz"
+      sha256 "09e2c1d01cd33540045bb2ea614dcf464716d2ff5faaee511ac2bb4de76191aa"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/akunzai/duodiff/releases/download/v0.15.1/duodiff-v0.15.1-aarch64-apple-darwin.tar.gz"
-      sha256 "bc4941fe56bff231e3dffcbd5c994a8ce19409204adf2a9d2d35e0d53b053328"
+      url "https://github.com/akunzai/duodiff/releases/download/v0.16.0/duodiff-v0.16.0-aarch64-apple-darwin.tar.gz"
+      sha256 "24c46364720f6b8dc967fb0c1894208151a529fe910cb4809c9e97e8178b8d80"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/akunzai/duodiff/releases/download/v0.15.1/duodiff-v0.15.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "a8cb5445b0ce5e480bb7d0c36920065eb496bd80c87acc70724f54c18f473161"
+      url "https://github.com/akunzai/duodiff/releases/download/v0.16.0/duodiff-v0.16.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "0a0b3f8fc60f9c7d97b0244e4dd89d1a81e9d39e0a97d61b1a5b2ee7bbf885eb"
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/akunzai/duodiff/releases/download/v0.15.1/duodiff-v0.15.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "922317b19c94a7366b26a6d5e466fe44f4ba06bda3ff36b7a6b0481d4664f075"
+      url "https://github.com/akunzai/duodiff/releases/download/v0.16.0/duodiff-v0.16.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "05f7e55c4b20d81817f6ed60fdc5013d221ae981c21fb1225a46ffdce8a2faeb"
     end
   end
 
