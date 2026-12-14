@@ -5,23 +5,23 @@ class SkillsManager < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/akunzai/skills-manager/releases/download/v0.29.1/skills_darwin_amd64.tar.gz"
-      sha256 "28e48688761c3fbe6577a23792f4f71b361545f09e8dfebc1c1edd713af059cd"
+      url "https://github.com/akunzai/skills-manager/releases/download/v0.30.0/skills_darwin_amd64.tar.gz"
+      sha256 "f4ebe20335bf81a813e6307ac88a02697a80cb1b7f9e8562a3172fcd942b2a35"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/akunzai/skills-manager/releases/download/v0.29.1/skills_darwin_arm64.tar.gz"
-      sha256 "addd3cbfb04fe83e65e9ef4b8ca12fcecfc7e093b72a7d82b3ceb699beba395b"
+      url "https://github.com/akunzai/skills-manager/releases/download/v0.30.0/skills_darwin_arm64.tar.gz"
+      sha256 "6a5691d7a08efed809edad3a10eae132842d0ce614f06832b3e68eed901496a0"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/akunzai/skills-manager/releases/download/v0.29.1/skills_linux_amd64.tar.gz"
-      sha256 "30289d392c9ddd48e89c5f33aa8548e5f6be7ca6f7e9c8035d1d3fb89c1824fa"
+      url "https://github.com/akunzai/skills-manager/releases/download/v0.30.0/skills_linux_amd64.tar.gz"
+      sha256 "be933163804c52b05b80117dec1b72d7fb31b126fae3cf0adee4adcb5bacbb5d"
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/akunzai/skills-manager/releases/download/v0.29.1/skills_linux_arm64.tar.gz"
-      sha256 "dc365ebe22767ba1ccfd8d3664c46154351fbbb67c6ae1e7b002f0ba1de9e2cf"
+      url "https://github.com/akunzai/skills-manager/releases/download/v0.30.0/skills_linux_arm64.tar.gz"
+      sha256 "0e01c50b241f1a8b1f112c49f5ca598b9a302455be06344c1087bc902b65354f"
     end
   end
 
