@@ -4,6 +4,7 @@ class GlovQemu < Formula
   url "https://download.qemu.org/qemu-11.1.3.tar.xz"
   sha256 "5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22"
   license "GPL-2.0-only"
+  revision 1
 
   livecheck do
     formula "qemu"
@@ -49,6 +50,13 @@ class GlovQemu < Formula
   # partly ballooned 16 KiB host page instead of one, since guests with 4 KiB
   # pages (Windows) balloon the subpages of a host page far apart. QEMU
   # declines AI-assisted patches, so this one is not sent upstream.
+  #
+  # The second part, in accel/hvf/hvf-all.c: when a live snapshot ends, QEMU
+  # stops logging dirty pages and makes every logged range writable, the UEFI
+  # flash (a ROM device) included. The guest's writes to it then no longer reach
+  # the flash device, and the firmware waits forever for an answer on the next
+  # restart. Skip ROM and ROM devices. Homebrew's qemu 11.2.0 has the same bug.
+  # https://github.com/akunzai/glov/issues/135
   patch :DATA
 
   def install
@@ -363,3 +371,47 @@ __END__
      uint64_t stats[VIRTIO_BALLOON_S_NR];
      VirtQueueElement *stats_vq_elem;
      size_t stats_vq_offset;
+--- a/accel/hvf/hvf-all.c
++++ b/accel/hvf/hvf-all.c
+@@ -135,11 +135,21 @@
+     assert_hvf_ok(ret);
+ }
+ 
++/*
++ * Writes to ROM and to ROM devices (pflash) must keep trapping. Making them
++ * writable when dirty logging stops lets the guest write past the device.
++ */
++static bool hvf_logs_dirty(MemoryRegionSection *section)
++{
++    return memory_region_is_ram(section->mr) && !section->mr->readonly &&
++           !section->mr->rom_device;
++}
++
+ static void hvf_log_start(MemoryListener *listener,
+                           MemoryRegionSection *section, int old, int new)
+ {
+     assert(new != 0);
+-    if (old == 0) {
++    if (old == 0 && hvf_logs_dirty(section)) {
+         hvf_protect_clean_range(section->offset_within_address_space,
+                                 int128_get64(section->size));
+     }
+@@ -149,7 +159,7 @@
+                          MemoryRegionSection *section, int old, int new)
+ {
+     assert(old != 0);
+-    if (new == 0) {
++    if (new == 0 && hvf_logs_dirty(section)) {
+         hvf_unprotect_dirty_range(section->offset_within_address_space,
+                                   int128_get64(section->size));
+     }
+@@ -163,6 +173,9 @@
+      * Some number of those pages may have been dirtied and
+      * the write permission enabled.  Reset the range read-only.
+      */
++    if (!hvf_logs_dirty(section)) {
++        return;
++    }
+     hvf_protect_clean_range(section->offset_within_address_space,
+                             int128_get64(section->size));
+ }
