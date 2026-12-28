@@ -4,7 +4,7 @@ class GlovQemu < Formula
   url "https://download.qemu.org/qemu-11.1.3.tar.xz"
   sha256 "5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22"
   license "GPL-2.0-only"
-  revision 1
+  revision 2
 
   livecheck do
     formula "qemu"
@@ -57,6 +57,13 @@ class GlovQemu < Formula
   # the flash device, and the firmware waits forever for an answer on the next
   # restart. Skip ROM and ROM devices. Homebrew's qemu 11.2.0 has the same bug.
   # https://github.com/akunzai/glov/issues/135
+  #
+  # The third part, in hw/display/virtio-gpu.c: Windows' viogpudo queues a new
+  # pointer image on the control queue and then shows it through the cursor
+  # queue, without waiting. QEMU ran the cursor queue first, so the host always
+  # got the previous pointer's image. Handle the control queue first.
+  # https://github.com/virtio-win/kvm-guest-drivers-windows/issues/977
+  # https://github.com/akunzai/glov/issues/168
   patch :DATA
 
   def install
@@ -415,3 +422,15 @@ __END__
      hvf_protect_clean_range(section->offset_within_address_space,
                              int128_get64(section->size));
  }
+--- a/hw/display/virtio-gpu.c
++++ b/hw/display/virtio-gpu.c
+@@ -1291,6 +1291,9 @@
+ static void virtio_gpu_cursor_bh(void *opaque)
+ {
+     VirtIOGPU *g = opaque;
++
++    /* The guest may have queued the cursor image upload just before this. */
++    virtio_gpu_ctrl_bh(g);
+     virtio_gpu_handle_cursor(&g->parent_obj.parent_obj, g->cursor_vq);
+ }
+ 
