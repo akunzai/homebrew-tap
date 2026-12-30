@@ -10,6 +10,8 @@ class GlovQemu < Formula
     formula "qemu"
   end
 
+  # glov's installer installs this by default, so it needs a bottle: see AGENTS.md.
+
   # Installs the same executables as homebrew-core's qemu.
   keg_only "it is a patched build of qemu for glov"
 
