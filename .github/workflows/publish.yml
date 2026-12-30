@@ -9,7 +9,8 @@ on:
         description: Pull request number
         required: true
       head_sha:
-        description: Expected pull request head commit SHA (optional)
+        description: Full SHA of the reviewed head commit; a later push is refused
+        required: true
 
 permissions: {}
 
@@ -45,13 +46,9 @@ jobs:
           HEAD_SHA: ${{ inputs.head_sha }}
           PULL_REQUEST: ${{ inputs.pull_request }}
         run: |
-          if [[ -n "$HEAD_SHA" ]]
-          then
-            brew pr-pull --debug --no-upload --retain-bottle-dir --tap="$GITHUB_REPOSITORY" --head-sha="$HEAD_SHA" \
-              "$PULL_REQUEST"
-          else
-            brew pr-pull --debug --no-upload --retain-bottle-dir --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
-          fi
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          brew pr-pull --debug --no-upload --retain-bottle-dir --tap="$GITHUB_REPOSITORY" --head-sha="$HEAD_SHA" \
+            "$PULL_REQUEST"
 
       # `bottle_path` is unset when the formulae need no bottles, as for a pull request for casks.
       - name: Upload bottles
