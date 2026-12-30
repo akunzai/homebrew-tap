@@ -10,6 +10,12 @@ class GlovQemu < Formula
     formula "qemu"
   end
 
+  bottle do
+    root_url "https://github.com/akunzai/homebrew-tap/releases/download/glov-qemu-11.1.3_2"
+    rebuild 1
+    sha256 arm64_tahoe: "e0f078b319fc5150286d9101a7bcffe2c75ba8c23c942c8950c91c6859d5960c"
+  end
+
   # glov's installer installs this by default, so it needs a bottle: see AGENTS.md.
 
   # Installs the same executables as homebrew-core's qemu.
