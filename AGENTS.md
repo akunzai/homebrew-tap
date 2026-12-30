@@ -17,8 +17,8 @@ prebuilt binary from that app's GitHub releases (per OS/arch):
   `head` build; declares `conflicts_with "skills"` because homebrew-core ships a
   different, Node-based formula of that name which also installs a `skills` executable.
 
-- [`Formula/glov-qemu.rb`](Formula/glov-qemu.rb) — not a prebuilt binary: builds QEMU from
-  the official tarball with a patch kept inline after `__END__` (virtio-balloon on macOS, a restart after a live snapshot on HVF, and the pointer image on virtio-gpu), keg-only
+- [`Formula/glov-qemu.rb`](Formula/glov-qemu.rb) — no upstream binary: a bottle of this tap's own
+  (below), which builds QEMU from the official tarball with a patch kept inline after `__END__` (virtio-balloon on macOS, a restart after a live snapshot on HVF, and the pointer image on virtio-gpu), keg-only
   because it installs the same executables as homebrew-core's `qemu`. Bump it by hand: new `url`
   and `sha256` from homebrew-core's `qemu`, check that the patch still applies, then
   `brew install --build-from-source` and `brew test`. QEMU declines AI-assisted patches, so the
@@ -52,6 +52,16 @@ PR, no polling:
   `# TODO: ... resources inside on_os or on_arch blocks` comment in
   `dev-cmd/bump-formula-pr.rb`. That's why this repo runs no daily bump workflow of its
   own.
+
+### glov-qemu's bottle
+
+glov's `install.sh` installs `glov-qemu`, so a version without a bottle has users compile QEMU.
+Never merge a change to the formula with GitHub's merge button:
+
+1. On the pull request, `tests.yml` builds the bottle on macOS 26, the oldest glov runs on, and tests it.
+2. Once it passes, run `gh workflow run publish.yml -f pull_request=<n> -f head_sha=<sha>`. It uploads
+   the bottle to this repository's releases, adds the `bottle do` block and pushes to `main`,
+   which closes the pull request.
 
 ### Manual bump (fallback)
 
